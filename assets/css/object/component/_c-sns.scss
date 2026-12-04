@@ -1,0 +1,43 @@
+// ============================================
+// Component - SNS
+// ============================================
+
+@use "../../global" as *;
+
+.c-sns {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    margin: 0;
+    padding: 0;
+}
+
+.c-sns--footer {
+    justify-content: center;
+    gap: 1.35rem;
+    margin-top: 1.45rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .c-sns--footer {
+        gap: 1.75rem;
+    }
+}
+
+.c-sns__link {
+    display: block;
+    width: 2.5rem;
+}
+
+.c-sns__link:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+}
+
+.c-sns__icon {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: $white;
+    border-radius: 50%;
+}

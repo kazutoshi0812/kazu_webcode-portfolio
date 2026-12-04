@@ -1,0 +1,97 @@
+// ============================================
+// Component - Environment Card
+// ============================================
+
+@use "../../global" as *;
+
+.c-env-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid $site-accent;
+    border-radius: 1.15rem;
+    background: linear-gradient(180deg, #221c3d 0%, $site-surface 100%);
+    box-shadow: 0 0 18px $site-glow;
+    color: $site-text;
+}
+
+.c-env-card__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 8.5rem;
+    padding: 2.4rem 1rem 1.25rem;
+    background-color: $site-accent-deep;
+}
+
+.c-env-card__index {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.9rem;
+    color: $site-accent;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 12px $site-glow;
+}
+
+.c-env-card__icon {
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.c-env-card__body {
+    flex: 1;
+    padding: 0.85rem 0.9rem 1.1rem;
+}
+
+.c-env-card__name {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.c-env-card__summary {
+    margin-top: 0.15rem;
+    color: $site-muted;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.c-env-card__text {
+    margin-top: 0.45rem;
+    color: $site-muted;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.c-env-card__points {
+    margin-top: 0.55rem;
+    padding-left: 1.05rem;
+    list-style: disc;
+}
+
+.c-env-card__point {
+    display: list-item;
+    color: $site-muted;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.c-env-card__point + .c-env-card__point {
+    margin-top: 0.15rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .c-env-card__head {
+        min-height: 9.5rem;
+    }
+}

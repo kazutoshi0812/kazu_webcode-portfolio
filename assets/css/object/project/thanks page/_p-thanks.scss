@@ -1,0 +1,53 @@
+// ============================================
+// Project - Thanks
+// ============================================
+
+@use "../../../global" as *;
+
+.p-thanks {
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-thanks__inner {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 4rem;
+}
+
+.p-thanks__card {
+    margin-top: 1.75rem;
+    padding: 2.5rem 1.15rem;
+    border: 1px solid $site-accent-deep;
+    border-radius: 1.15rem;
+    background-color: $site-surface;
+    box-shadow: 0 0 24px rgba(88, 72, 163, 0.28);
+    text-align: center;
+}
+
+.p-thanks__lead {
+    color: $site-muted;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+.p-thanks__button {
+    margin-top: 2rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-thanks__inner {
+        padding: 3.25rem clamp(1.25rem, 4vw, 2.5rem) 5rem;
+    }
+
+    .p-thanks__card {
+        margin-top: 2.25rem;
+        padding: 3.5rem 2rem;
+    }
+
+    .p-thanks__lead {
+        font-size: 1rem;
+    }
+}

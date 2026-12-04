@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <meta name="format-detection" content="telephone=no" />
+        <!-- meta情報 -->
+        <title>About me | kazu web_code</title>
+        <meta name="description" content="kazu web_code" />
+        <meta name="keywords" content="kazu web_code" />
+        <!-- ogp -->
+        <meta property="og:title" content="kazu web_code" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://kazu-web-code.com" />
+        <meta property="og:image" content="https://kazu-web-code.com/assets/ogp.jpg" />
+        <meta property="og:site_name" content="kazu web_code" />
+        <meta property="og:description" content="kazu web_code" />
+
+        <!-- 検索エンジンにインデックスしないよう指示 -->
+        <meta name="robots" content="noindex, nofollow" />
+        <!-- Googleのクローラーにインデックスしないよう指示 -->
+        <meta name="googlebot" content="noindex, nofollow" />
+        <!-- Bingのクローラーにインデックスしないよう指示 -->
+        <meta name="msnbot" content="noindex, nofollow" />
+        <!-- Yahooのクローラーにインデックスしないよう指示 -->
+        <meta name="slurp" content="noindex, nofollow" />
+        <!-- ファビコン -->
+        <link rel="icon" href="./assets/image/favicon_io/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" href="./assets/image/favicon_io/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="apple-touch-icon" sizes="180x180" href="./assets/image/favicon_io/favicon/apple-touch-icon.png" />
+        <link rel="manifest" href="./assets/image/favicon_io/favicon/site.webmanifest" />
+        <!-- css -->
+        <link rel="stylesheet" href="./css/style.css" />
+    </head>
+    <body class="l-about-page">
+        <header class="l-header js-header">
+            <div class="l-header__overlay js-drawer-overlay"></div>
+            <div class="l-header__inner">
+                <h1 class="l-header__title">
+                    <a class="c-logo" href="index.html">
+                        <img class="c-logo__image" src="./assets/image/logo/logo.svg" alt="kazu_web code logo" width="260" height="36" />
+                    </a>
+                </h1>
+                <button class="hamburger-menu js-drawer-button" type="button" aria-expanded="false" aria-controls="drawer-menu" aria-label="メニューを開く">
+                    <span class="hamburger-menu__line"></span>
+                </button>
+            </div>
+            <div class="l-header__content js-drawer" id="drawer-menu">
+                <nav class="l-header__nav" aria-label="メインメニュー">
+                    <ul class="l-header__list">
+                        <li class="l-header__item"><a class="l-header__link" href="#about">About me</a></li>
+                        <li class="l-header__item"><a class="l-header__link" href="#policy">Policy</a></li>
+                        <li class="l-header__item"><a class="l-header__link" href="#skill">Skills</a></li>
+                        <li class="l-header__item"><a class="l-header__link" href="#tool">Tools</a></li>
+                    </ul>
+                </nav>
+                <a class="c-button c-button--header" href="#contact">
+                    お問い合わせ・ご相談はこちら
+                    <span class="c-button__icon" aria-hidden="true"></span>
+                </a>
+            </div>
+        </header>
+
+        <!-- breadcrumb section -->
+        <section class="c-breadcrumb c-breadcrumb--about">
+            <ol class="c-breadcrumb__list">
+                <li class="c-breadcrumb__item">
+                    <a class="c-breadcrumb__link" href="index.html">Top</a>
+                </li>
+                <li class="c-breadcrumb__item">
+                    <a class="c-breadcrumb__link" href="about-page.html" aria-current="page">About me</a>
+                </li>
+            </ol>
+        </section>
+
+        <main>
+            <section class="p-profile" id="about">
+                <div class="p-profile__inner">
+                    <div class="p-profile__layout">
+                        <header class="p-profile__heading" data-aos="fade-right">
+                            <h2 class="p-profile__title">About me</h2>
+                            <p class="p-profile__label">私について</p>
+                        </header>
+                        <div class="p-profile__photo" aria-hidden="true" data-aos="fade-up">
+                            <img src="./assets/image/Profile/profile.png" srcset="./assets/image/Profile/profile-480.png 480w, ./assets/image/Profile/profile.png 960w" sizes="(min-width: 768px) 16.5rem, 72vw" alt="大橋 和敏 (Ohashi Kazutoshi)" width="960" height="960" decoding="async" fetchpriority="high" />
+                        </div>
+                        <div class="p-profile__detail" data-aos="fade-up" data-aos-delay="120">
+                            <h3 class="p-profile__name">大橋 和敏</h3>
+                            <p class="p-profile__name-en">Kazutoshi Ohashi</p>
+                            <table class="p-profile__table">
+                                <tbody>
+                                    <tr>
+                                        <th class="p-profile__term" scope="row">役割</th>
+                                        <td class="p-profile__desc">コーダー</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="p-profile__term" scope="row">出身地</th>
+                                        <td class="p-profile__desc">神奈川県</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="p-profile__term" scope="row">性格</th>
+                                        <td class="p-profile__desc">探究心が強く、向上心がある</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="p-profile__term" scope="row">趣味</th>
+                                        <td class="p-profile__desc">釣り・コーディング</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="p-profile__term" scope="row">特技</th>
+                                        <td class="p-profile__desc">Webサイト制作</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="p-profile__term" scope="row">座右の銘</th>
+                                        <td class="p-profile__desc">仕事は遊び</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="p-profile__contact">
+                                <div class="p-profile__contact-body">
+                                    <p class="p-profile__contact-title">Contact</p>
+                                    <a class="p-profile__mail" href="mailto:kazu.webcode@gmail.com">メールを送る</a>
+                                </div>
+                                <ul class="p-profile__sns">
+                                    <li class="p-profile__sns-item">
+                                        <a class="p-profile__sns-link" href="#" aria-label="LINE">
+                                            <img src="./assets/image/icons/line.svg" alt="" width="28" height="28" />
+                                        </a>
+                                    </li>
+                                    <li class="p-profile__sns-item">
+                                        <a class="p-profile__sns-link" href="#" aria-label="Instagram">
+                                            <img src="./assets/image/icons/instagram.svg" alt="" width="28" height="28" />
+                                        </a>
+                                    </li>
+                                    <li class="p-profile__sns-item">
+                                        <a class="p-profile__sns-link" href="#" aria-label="X">
+                                            <img src="./assets/image/icons/twitter.svg" alt="" width="28" height="28" />
+                                        </a>
+                                    </li>
+                                    <li class="p-profile__sns-item">
+                                        <a class="p-profile__sns-link" href="#" aria-label="Threads">
+                                            <img src="./assets/image/icons/threads.svg" alt="" width="28" height="28" />
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="p-policy" id="policy">
+                <div class="p-policy__inner" data-aos="fade-up">
+                    <h2 class="p-policy__title">Coding Policy | コーディングへのこだわり</h2>
+                    <p class="p-policy__lead">コーダーにとって<strong class="p-policy__mark">「品質 × スピード」</strong>は重要だと考えています。</p>
+                    <ul class="p-policy__list">
+                        <li class="p-policy__item">デザインの忠実再現とコーディングとユーザビリティを意識した実装</li>
+                        <li class="p-policy__item">見た目だけでなく、運用を見越して保守性や再現性に配慮のあるコーディング</li>
+                        <li class="p-policy__item">細部までこだわり、独自のチェックシートを使用した品質維持</li>
+                        <li class="p-policy__item">納期の3日前には初稿提出ができるようなスピード感のある制作</li>
+                    </ul>
+                    <p class="p-policy__note">を大切にしています。</p>
+                    <p class="p-policy__text">コーディングだけでなく、任されたフェーズの進捗管理やコミュニケーション、確認不足によるエラーを防ぎ、上流工程の方たちの負担を減らせるような立ち回りを心がけて業務を行っています。</p>
+                </div>
+            </section>
+
+            <section class="p-about-page__skill" id="skill">
+                <div class="p-about-page__skill-inner">
+                    <header class="p-about-page__skill-heading" data-aos="fade-right">
+                        <h2 class="p-about-page__skill-title">対応スキル・制作環境</h2>
+                        <p class="p-about-page__skill-label">SKILLS / ENVIRONMENT</p>
+                    </header>
+                    <ul class="p-about-page__skill-list">
+                        <li class="p-about-page__skill-item" data-aos="fade-up">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">01</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/html5-fill.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">HTML</h3>
+                                    <p class="c-env-card__summary">セマンティックなマークアップ</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">ページ構造やコンテンツの意味に合わせた適切なタグ選定</li>
+                                        <li class="c-env-card__point">保守性・可読性を意識したHTML構造の設計</li>
+                                        <li class="c-env-card__point">SEOやアクセシビリティに配慮したマークアップ</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up" data-aos-delay="120">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">02</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/css3-fill.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">CSS</h3>
+                                    <p class="c-env-card__summary">デザイン再現・レスポンシブ対応</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">デザインカンプを忠実に再現するスタイリング</li>
+                                        <li class="c-env-card__point">PC、タブレット・スマートフォンに対応したレスポンシブ実装</li>
+                                        <li class="c-env-card__point">レイアウト崩れを防ぎ、表示品質を意識した調整</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up" data-aos-delay="240">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">03</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/sass.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">SCSS</h3>
+                                    <p class="c-env-card__summary">保守性・拡張性を意識した設計</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">BEM・FLOCSSなどの設計思想に基づくCSS設計</li>
+                                        <li class="c-env-card__point">共通スタイルや命名規則を意識した管理しやすいコード</li>
+                                        <li class="c-env-card__point">変更・追加に対応しやすい、再利用性の高いスタイリング</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up" data-aos-delay="360">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">04</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/javascript-fill.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">JavaScript</h3>
+                                    <p class="c-env-card__summary">動的機能・アニメーション実装</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">スクロール連動アニメーションや動的コンテンツの実装</li>
+                                        <li class="c-env-card__point">モーダル・タブなど、ユーザー操作に応じた機能の実装</li>
+                                        <li class="c-env-card__point">操作性とコードの保守性を意識したJavaScript開発</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">05</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/jquery.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">jQuery</h3>
+                                    <p class="c-env-card__summary">既存案件・UI実装への柔軟な対応</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">ハンバーガーメニューやスライダーなどのUI実装</li>
+                                        <li class="c-env-card__point">イベント処理やDOM操作によるインタラクションの実装</li>
+                                        <li class="c-env-card__point">既存サイトの構成や使用ライブラリに合わせた改修対応</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up" data-aos-delay="120">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">06</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/gulp.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">Gulp</h3>
+                                    <p class="c-env-card__summary">開発環境の効率化</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">Sassのコンパイルやファイル監視などのタスク自動化</li>
+                                        <li class="c-env-card__point">開発・更新作業を効率化するビルド環境への対応</li>
+                                        <li class="c-env-card__point">案件ごとの既存タスクランナーや開発ルールに合わせた作業</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up" data-aos-delay="240">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">07</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/wordpress-fill.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">WordPress</h3>
+                                    <p class="c-env-card__summary">更新・運用を考慮したサイト構築</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">静的HTMLサイトのWordPress化</li>
+                                        <li class="c-env-card__point">テーマ構造を踏まえたテンプレートの実装・カスタマイズ</li>
+                                        <li class="c-env-card__point">お知らせなど、運用担当者が更新しやすい仕組みの構築</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up" data-aos-delay="360">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">08</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/php-fill.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">PHP</h3>
+                                    <p class="c-env-card__summary">WordPressの機能カスタマイズ</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">WordPressのテンプレートや機能に関するPHP実装</li>
+                                        <li class="c-env-card__point">カスタム投稿タイプ・カスタムフィールドの設定</li>
+                                        <li class="c-env-card__point">サイトの仕様に合わせた動的コンテンツの出力</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__skill-item" data-aos="fade-up">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">09</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/ai.svg" alt="" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">AI</h3>
+                                    <p class="c-env-card__summary">実装を助ける補助</p>
+                                    <ul class="c-env-card__points">
+                                        <li class="c-env-card__point">コーディングや文章の下書きにAIを活用</li>
+                                        <li class="c-env-card__point">生成結果は確認してから実装に反映</li>
+                                        <li class="c-env-card__point">調査や仕様整理の時間を短縮</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="p-about-page__tool" id="tool">
+                <div class="p-about-page__tool-inner">
+                    <header class="p-about-page__tool-heading" data-aos="fade-right">
+                        <h2 class="p-about-page__tool-title">ツール・バージョン管理</h2>
+                        <p class="p-about-page__tool-label">Tools &amp; Version Control</p>
+                    </header>
+                    <ul class="p-about-page__tool-list">
+                        <li class="p-about-page__tool-item" data-aos="fade-up">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">01</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/zoom.svg" alt="zoom logo" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">Zoom</h3>
+                                    <p class="c-env-card__text">オンラインでの打ち合わせや画面共有に使います。実装の確認をその場で共有し、認識のずれを減らします。</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__tool-item" data-aos="fade-up" data-aos-delay="120">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">02</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/google-meet.svg" alt="google meet logo" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">Google Meet</h3>
+                                    <p class="c-env-card__text">遠隔での顔合わせや仕様確認に使います。画面を見ながら、その場で内容をすり合わせます。</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__tool-item" data-aos="fade-up" data-aos-delay="240">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">03</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/slack.svg" alt="slack logo" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">Slack</h3>
+                                    <p class="c-env-card__text">連絡やファイル共有、進捗のやり取りに使います。確認事項を残し、抜け漏れを防ぎます。</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="p-about-page__tool-item" data-aos="fade-up" data-aos-delay="360">
+                            <article class="c-env-card">
+                                <div class="c-env-card__head">
+                                    <p class="c-env-card__index">04</p>
+                                    <img class="c-env-card__icon" src="./assets/image/icons/git.svg" alt="git logo" width="104" height="104" />
+                                    <img class="c-env-card__icon" src="./assets/image/icons/github.svg" alt="github logo" width="104" height="104" />
+                                </div>
+                                <div class="c-env-card__body">
+                                    <h3 class="c-env-card__name">Git・GitHub</h3>
+                                    <p class="c-env-card__text">変更履歴を残し、ブランチを分けてコードを管理します。レビューしやすい単位でコミットします。</p>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                    <p class="p-about-page__tool-text" data-aos="fade-up">表記のないツールにも対応いたします。ご相談ください。</p>
+                </div>
+            </section>
+
+            <!-- contact section -->
+            <section class="p-contact" id="contact">
+                <div class="p-contact__inner">
+                    <div class="c-section-title" data-aos="fade-right">
+                        <h2 class="c-section-title__heading">お問い合わせ</h2>
+                        <p class="c-section-title__label">CONTACT</p>
+                    </div>
+                    <div class="p-contact__card" data-aos="fade-up">
+                        <p class="p-contact__lead">コーディングのご相談・お見積もりなど、お気軽にお問い合わせください。</p>
+                        <form class="p-contact__form js-contact-form" action="#contact" method="post">
+                            <table class="p-contact__table">
+                                <tbody>
+                                    <tr class="p-contact__field">
+                                        <th class="p-contact__heading" scope="row">
+                                            <p class="p-contact__label">
+                                                <span id="contact-category-label">お問い合わせ項目</span>
+                                                <span class="p-contact__required">必須</span>
+                                            </p>
+                                        </th>
+                                        <td class="p-contact__data">
+                                            <div class="c-select js-select">
+                                                <button class="c-select__button js-select-button" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="contact-category-list" aria-labelledby="contact-category-label contact-category-value" aria-required="true">
+                                                    <span class="c-select__text js-select-label" id="contact-category-value">お問い合わせ項目</span>
+                                                    <span class="c-select__caret" aria-hidden="true"></span>
+                                                </button>
+                                                <ul class="c-select__list js-select-list" id="contact-category-list" role="listbox" aria-labelledby="contact-category-label" hidden>
+                                                    <li class="c-select__item" role="none">
+                                                        <button class="c-select__option js-select-option" type="button" role="option" data-value="お見積もり" aria-selected="false">お見積もり</button>
+                                                    </li>
+                                                    <li class="c-select__item" role="none">
+                                                        <button class="c-select__option js-select-option" type="button" role="option" data-value="コーディング" aria-selected="false">コーディング</button>
+                                                    </li>
+                                                    <li class="c-select__item" role="none">
+                                                        <button class="c-select__option js-select-option" type="button" role="option" data-value="ホームページ新規作成" aria-selected="false">ホームページ新規作成</button>
+                                                    </li>
+                                                    <li class="c-select__item" role="none">
+                                                        <button class="c-select__option js-select-option" type="button" role="option" data-value="ホームページリニューアル" aria-selected="false">ホームページリニューアル</button>
+                                                    </li>
+                                                    <li class="c-select__item" role="none">
+                                                        <button class="c-select__option js-select-option" type="button" role="option" data-value="メニュー" aria-selected="false">メニュー</button>
+                                                    </li>
+                                                    <li class="c-select__item" role="none">
+                                                        <button class="c-select__option js-select-option" type="button" role="option" data-value="メニュー" aria-selected="false">メニュー</button>
+                                                    </li>
+                                                </ul>
+                                                <input class="c-select__value js-select-value" type="hidden" name="category" value="" />
+                                                <p class="c-select__error">お問い合わせ項目を選択してください。</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="p-contact__field">
+                                        <th class="p-contact__heading" scope="row">
+                                            <label class="p-contact__label" for="contact-name">
+                                                <span>お名前</span>
+                                                <span class="p-contact__required">必須</span>
+                                            </label>
+                                        </th>
+                                        <td class="p-contact__data">
+                                            <input class="p-contact__input" id="contact-name" type="text" name="name" placeholder="例）大橋 和敏" autocomplete="name" required />
+                                        </td>
+                                    </tr>
+                                    <tr class="p-contact__field">
+                                        <th class="p-contact__heading" scope="row">
+                                            <label class="p-contact__label" for="contact-tel">
+                                                <span>お電話番号</span>
+                                                <span class="p-contact__required">必須</span>
+                                            </label>
+                                        </th>
+                                        <td class="p-contact__data">
+                                            <input class="p-contact__input" id="contact-tel" type="tel" name="tel" placeholder="例）090-1234-5678" autocomplete="tel" required />
+                                        </td>
+                                    </tr>
+                                    <tr class="p-contact__field">
+                                        <th class="p-contact__heading" scope="row">
+                                            <label class="p-contact__label" for="contact-email">
+                                                <span>メールアドレス</span>
+                                                <span class="p-contact__required">必須</span>
+                                            </label>
+                                        </th>
+                                        <td class="p-contact__data">
+                                            <input class="p-contact__input" id="contact-email" type="email" name="email" placeholder="例）example@email.com" autocomplete="email" required />
+                                        </td>
+                                    </tr>
+                                    <tr class="p-contact__field">
+                                        <th class="p-contact__heading" scope="row">
+                                            <label class="p-contact__label" for="contact-message">
+                                                <span>お問い合わせ内容</span>
+                                                <span class="p-contact__required">必須</span>
+                                            </label>
+                                        </th>
+                                        <td class="p-contact__data">
+                                            <textarea class="p-contact__input p-contact__input--area" id="contact-message" name="message" placeholder="お問い合わせ内容をご記入ください" required></textarea>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button class="p-contact__submit js-contact-submit" type="submit">送信する</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="l-footer">
+            <div class="l-footer__inner">
+                <a class="c-logo" href="index.html">
+                    <img class="c-logo__image" src="./assets/image/logo/logo.svg" alt="kazu_web code logo" width="260" height="36" />
+                </a>
+                <ul class="c-sns c-sns--footer">
+                    <li class="c-sns__item">
+                        <a class="c-sns__link" href="https://lin.ee/WsiatqJ" target="_blank" rel="noopener noreferrer" aria-label="LINE">
+                            <img class="c-sns__icon" src="./assets/image/icons/line.svg" alt="LINE" width="40" height="40" />
+                        </a>
+                    </li>
+                    <li class="c-sns__item">
+                        <a class="c-sns__link" href="https://www.instagram.com/kazutoshi_ohashi?mdxt=MXhjc2tnOXgydHd3bQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <img class="c-sns__icon" src="./assets/image/icons/instagram.svg" alt="Instagram" width="40" height="40" />
+                        </a>
+                    </li>
+                    <li class="c-sns__item">
+                        <a class="c-sns__link" href="https://x.com/kazumk?s=11&t=M8LSpk_vyGkLbbvRt_O8XA" target="_blank" rel="noopener noreferrer" aria-label="X">
+                            <img class="c-sns__icon" src="./assets/image/icons/twitter.svg" alt="X" width="40" height="40" />
+                        </a>
+                    </li>
+                    <li class="c-sns__item">
+                        <a class="c-sns__link" href="https://www.threads.com/@kazutoshi_ohashi?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+                            <img class="c-sns__icon" src="./assets/image/icons/threads.svg" alt="Threads" width="40" height="40" />
+                        </a>
+                    </li>
+                </ul>
+                <p class="l-footer__copy">© kazu_web code / Ohashi Kazutoshi</p>
+            </div>
+        </footer>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script type="module" src="./js/main.js"></script>
+    </body>
+</html>

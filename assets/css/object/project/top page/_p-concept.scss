@@ -1,0 +1,32 @@
+// ============================================
+// Project - Concept
+// ============================================
+
+@use "../../../global" as *;
+
+.p-concept {
+    @media screen and (min-width: 767px) {
+        padding: 3.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+    }
+}
+
+.p-concept__inner {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.p-concept .c-section-title {
+    margin-bottom: 20px;
+}
+
+.p-concept__lead {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.p-concept__lead:nth-child(3) {
+    margin: 20px 0;
+}

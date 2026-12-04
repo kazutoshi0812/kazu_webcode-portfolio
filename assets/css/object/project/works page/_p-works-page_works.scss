@@ -1,0 +1,27 @@
+.p-works-page {
+}
+
+.p-works-page__inner {
+    display: flex;
+    /* margin: 0 auto; */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.p-works-page__content {
+}
+
+.p-works-page__title {
+    font-size: 1.5rem;
+    font-family: serif;
+    margin-top: 1.5rem;
+}
+
+.p-works-page__image {
+    display: block;
+    width: 10rem;
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
+}

@@ -1,0 +1,41 @@
+// ============================================
+// Project - Works
+// ============================================
+
+@use "../../../global" as *;
+
+.p-works {
+    background-color: $site-bg;
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-works__inner {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+}
+
+.p-works__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-works__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.p-works__item {
+    min-width: 0;
+}
+
+.p-works__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.75rem;
+}

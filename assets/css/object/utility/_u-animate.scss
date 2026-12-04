@@ -1,0 +1,44 @@
+// ============================================
+// Utility - Scroll animation
+// ============================================
+
+[data-aos] {
+    transition-duration: 0.8s;
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+[data-aos="fade-up"] {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+}
+
+[data-aos="fade-right"] {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+}
+
+[data-aos].aos-animate {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+[data-aos][data-aos-delay="120"] {
+    transition-delay: 0.12s;
+}
+
+[data-aos][data-aos-delay="240"] {
+    transition-delay: 0.24s;
+}
+
+[data-aos][data-aos-delay="360"] {
+    transition-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-aos] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

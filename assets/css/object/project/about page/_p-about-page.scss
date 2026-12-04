@@ -1,0 +1,142 @@
+// ============================================
+// Project - About page skill
+// ============================================
+
+@use "../../../global" as *;
+
+.p-about-page__skill {
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-about-page__skill-inner {
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 3.5rem;
+}
+
+.p-about-page__skill-title {
+    font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.p-about-page__skill-label {
+    margin-top: 0.35rem;
+    color: $site-muted;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+}
+
+.p-about-page__skill-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.p-about-page__skill-item {
+    min-width: 0;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-about-page__skill-inner {
+        padding: 3.5rem 2rem 4.5rem;
+    }
+
+    .p-about-page__skill-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 1.15rem;
+    }
+}
+
+@media screen and (min-width: $mq-lg) {
+    .p-about-page__skill-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .p-about-page__skill-item {
+        height: 90%;
+    }
+
+    .p-about-page__skill-item:nth-child(even) {
+        margin-top: 50px;
+    }
+}
+
+.p-about-page__tool {
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-about-page__tool-inner {
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 3.5rem;
+}
+
+.p-about-page__tool-title {
+    font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.p-about-page__tool-label {
+    margin-top: 0.35rem;
+    color: $site-muted;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+}
+
+.p-about-page__tool-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.p-about-page__tool-item {
+    min-width: 0;
+    height: 100%;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-about-page__tool-inner {
+        padding: 1.5rem 2rem 4.5rem;
+    }
+
+    .p-about-page__tool-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 1.15rem;
+    }
+}
+
+@media screen and (min-width: $mq-lg) {
+    .p-about-page__tool-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.p-about-page__tool-text {
+    margin-top: 32px;
+    font-size: clamp(16px, 3vw, 24px);
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.p-about-page__tool-text::before {
+    margin-right: 5px;
+    color: $white;
+    content: "※";
+}

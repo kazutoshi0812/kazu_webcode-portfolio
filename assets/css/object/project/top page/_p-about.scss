@@ -1,0 +1,126 @@
+// ============================================
+// Project - About
+// ============================================
+
+@use "../../../global" as *;
+
+.p-about {
+    background: linear-gradient(to bottom right, #292349, #000000);
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    padding: 1rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+    @media screen and (min-width: 767px) {
+        padding: 3rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+    }
+}
+
+.p-about__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    row-gap: 1.75rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem 2rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-about__inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: clamp(1.5rem, 4vw, 4rem);
+        row-gap: 2.5rem;
+        padding: 0;
+    }
+}
+
+.p-about__content {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-about__content {
+        grid-row: 1;
+    }
+}
+
+.p-about__role {
+    font-size: clamp(1.5rem, 2.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.p-about__brand,
+.p-about__person {
+    color: $site-muted;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.p-about__title {
+    margin-top: 2rem;
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.p-about__lead {
+    margin-top: 1.75rem;
+    color: $site-muted;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+.p-about__photo {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: min(16.5rem, 72vw);
+    height: min(16.5rem, 72vw);
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: $site-accent-deep;
+    box-shadow: 0 0 48px 8px $site-glow;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-about__photo {
+        grid-column: 2;
+        justify-self: auto;
+        width: clamp(15rem, 28vw, 18.75rem);
+        height: clamp(15rem, 28vw, 18.75rem);
+    }
+}
+
+.p-about__photo > img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.p-about__sns {
+    display: none;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-about__sns {
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 5%;
+    }
+}

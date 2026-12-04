@@ -1,0 +1,32 @@
+// ============================================
+// Setting（設定）
+// ============================================
+
+
+// フォント
+$font-main: "游明朝体", "Yu Mincho", "游明朝", "YuMincho", serif;
+
+
+// 色指定
+$black: #000;
+$white: #fff;
+$title-color: #f4f4f6;
+$sub-color: #6e5cc5;
+$text-color: #f4f4f6;
+$subtext-color: #b7b4c8;
+$border-color: #3f366f;
+$background-color: #00000a;
+
+// 参考モックの配色
+$site-bg: #00000a;
+$site-text: #f4f4f6;
+$site-muted: #b7b4c8;
+$site-accent: #6e5cc5;
+$site-accent-deep: #3f366f;
+$site-surface: #16132b;
+$site-glow: rgba(88, 72, 163, 0.65);
+
+// ブレークポイント
+// スマホ幅を基準にし、この幅以上で上書きする
+$mq-md: 768px;
+$mq-lg: 1201px;

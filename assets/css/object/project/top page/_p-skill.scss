@@ -1,0 +1,162 @@
+// ============================================
+// Project - Skill
+// ============================================
+
+@use "../../../global" as *;
+
+.p-skill {
+    background-color: $site-bg;
+    color: #fff;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-skill__inner {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+}
+
+.p-skill__body {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+    margin-top: 2.25rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-skill__body {
+        grid-template-columns: minmax(0, 1.4fr) minmax(16.5rem, 0.78fr);
+        align-items: stretch;
+        column-gap: clamp(1.5rem, 4vw, 3.25rem);
+    }
+}
+
+.p-skill__board {
+    min-width: 0;
+    padding: clamp(1.25rem, 2.5vw, 2.25rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: $site-accent transparent;
+}
+
+.p-skill__board::-webkit-scrollbar {
+    height: 0.35rem;
+}
+
+.p-skill__board::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: $site-accent;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-skill__board {
+        overflow: visible;
+        overscroll-behavior-x: auto;
+        scroll-snap-type: none;
+        scroll-padding-inline: 0;
+    }
+}
+
+.p-skill__list {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 0.75rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-skill__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: auto;
+        gap: 1.15rem 1rem;
+    }
+}
+
+.p-skill__item {
+    display: block;
+    flex: 0 0 8.25rem;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-skill__item {
+        flex: initial;
+        scroll-snap-align: none;
+    }
+}
+
+.p-skill__button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    width: 100%;
+    min-height: 8.75rem;
+    padding: 1rem 0.5rem 1.15rem;
+    border-radius: 0.9rem;
+    background-color: $site-surface;
+    color: #fff;
+    cursor: pointer;
+}
+
+.p-skill__button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.p-skill__button.is-active {
+    background-color: $site-accent-deep;
+    box-shadow: inset 0 0 0 2px #fff;
+}
+
+.p-skill__name {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.p-skill__icon {
+    display: block;
+    width: 4.25rem;
+    height: 4.25rem;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.p-skill__viewer {
+    perspective: 1200px;
+    min-width: 0;
+}
+
+.p-skill__flip {
+    height: 100%;
+    transform: rotateY(0deg);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition: transform 0.2s ease;
+}
+
+.p-skill__flip.is-edge {
+    transform: rotateY(90deg);
+}
+
+.p-skill__flip.is-prep {
+    transform: rotateY(-90deg);
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .p-skill__flip {
+        transition: none;
+    }
+}

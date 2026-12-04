@@ -1,0 +1,73 @@
+// ============================================
+// Component - Button
+// ============================================
+
+@use "../../global" as *;
+
+.c-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.5rem;
+    border-radius: 999px;
+    background-color: $site-accent;
+    box-shadow: 0 0 18px $site-glow;
+    color: $white;
+    font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    transition: all 0.3s ease-in-out;
+}
+
+.c-button:hover {
+    background-color: $white;
+    color: $site-accent;
+    opacity: 1;
+}
+
+.c-button--header {
+    flex-shrink: 0;
+    margin: 0 auto;
+    padding: 0.95rem 1.25rem;
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+}
+
+@media screen and (min-width: $mq-lg) {
+    .c-button--header {
+        width: auto;
+        padding: 0.95rem 1.5rem;
+        font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+    }
+}
+
+.c-button--about {
+    display: flex;
+    grid-column: 1;
+    grid-row: 4;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    font-size: 0.875rem;
+}
+
+@media screen and (min-width: $mq-md) {
+    .c-button--about {
+        grid-column: 2;
+        grid-row: auto;
+    }
+}
+
+.c-button--works {
+    padding: 0.95rem 2.35rem;
+    font-size: 0.9375rem;
+}
+
+.c-button__icon {
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+}

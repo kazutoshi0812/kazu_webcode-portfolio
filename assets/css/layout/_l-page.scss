@@ -1,0 +1,11 @@
+// ============================================
+// Layout - Page
+// ============================================
+
+@use "../global" as *;
+
+.l-about-page {
+    background-color: $site-bg;
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}

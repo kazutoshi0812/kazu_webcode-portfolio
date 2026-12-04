@@ -1,0 +1,24 @@
+// ============================================
+// Component - Logo
+// ============================================
+
+@use "../../global" as *;
+
+.c-logo {
+    display: block;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.c-logo__image {
+    display: block;
+    width: auto;
+    height: 1.75rem;
+    margin: 0 auto;
+}
+
+@media screen and (min-width: $mq-lg) {
+    .c-logo__image {
+        height: 2.25rem;
+    }
+}

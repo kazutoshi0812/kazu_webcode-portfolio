@@ -1,0 +1,22 @@
+/*
+Theme Name: kazu web_code
+Theme URI: https://kazu-web-code.com
+Author: 大橋 和敏
+Author URI: https://kazu-web-code.com
+Description: kazu web_code のポートフォリオテーマ。トップ、About me、Works を静的ページと同じ見た目で表示します。
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+Text Domain: kazu-web-code
+*/
+
+.admin-bar .l-header.is-active {
+    top: 46px;
+}
+
+@media screen and (min-width: 783px) {
+    .admin-bar .l-header.is-active {
+        top: 32px;
+    }
+}

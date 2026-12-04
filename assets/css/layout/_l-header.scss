@@ -1,0 +1,325 @@
+// ============================================
+// Layout - Header
+// ============================================
+
+@use "../global" as *;
+
+$l-header-text: $site-text;
+
+.l-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+    display: block;
+    width: 90%;
+    margin-inline: auto;
+    padding: 0;
+    color: $l-header-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: none;
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.l-header::before {
+    content: none;
+}
+
+.l-header.is-active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+.l-header__inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    transform: translateY(-100%);
+    transition: transform 0.35s ease;
+}
+
+.l-header.is-active .l-header__inner {
+    transform: translateY(0);
+}
+
+.l-header__inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgb(255 255 255 / 25%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50px;
+}
+
+.l-header__title {
+    flex-shrink: 0;
+}
+
+.l-header__content {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 6.5rem 2rem 2.5rem;
+    background-color: rgb(8 6 20 / 96%);
+    border-left: 1px solid rgb(110 92 197 / 55%);
+    box-shadow: -18px 0 48px rgb(88 72 163 / 35%);
+    overflow-y: auto;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition:
+        transform 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.l-header__content.is-open {
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.l-header__sns {
+    display: flex;
+    justify-content: center;
+}
+
+@media screen and (min-width: $mq-md) {
+    .l-header__sns {
+        display: none;
+    }
+}
+
+.l-header__nav {
+    display: flex;
+    width: 100%;
+    padding: 6rem 0 3.5rem 0;
+}
+
+.l-header__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    width: 100%;
+}
+
+.l-header__item {
+    display: flex;
+    transition: all 0.3s ease-in-out;
+}
+
+.l-header__item:hover {
+    background: rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(40px) saturate(115%);
+    -webkit-backdrop-filter: blur(40px) saturate(115%);
+    // border: 1px solid rgba(196, 196, 196, 0.09);
+    border-radius: 50px;
+    // box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    padding: 10px 20px;
+}
+
+.l-header__item:hover .l-header__link {
+    font-weight: bold;
+    opacity: 1;
+}
+
+.l-header__link {
+    color: $l-header-text;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+
+    transition: all 0.3s ease-in-out;
+}
+
+.l-header__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-color: rgb(0 0 10 / 62%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.l-header__overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.hamburger-menu {
+    display: flex;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: $l-header-text;
+}
+
+.hamburger-menu:focus-visible {
+    outline: 2px solid $site-accent;
+    outline-offset: 3px;
+}
+
+.hamburger-menu__line {
+    display: block;
+    position: relative;
+    width: 1.5rem;
+    height: 2px;
+    background-color: currentColor;
+    transition: background-color 0.3s ease;
+}
+
+.hamburger-menu__line::before,
+.hamburger-menu__line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.hamburger-menu__line::before {
+    transform: translateY(-0.45rem) rotate(0deg);
+}
+
+.hamburger-menu__line::after {
+    transform: translateY(0.45rem) rotate(0deg);
+}
+
+.hamburger-menu.is-open .hamburger-menu__line {
+    background-color: transparent;
+}
+
+.hamburger-menu.is-open .hamburger-menu__line::before {
+    transform: translateY(0) rotate(45deg);
+}
+
+.hamburger-menu.is-open .hamburger-menu__line::after {
+    transform: translateY(0) rotate(-45deg);
+}
+
+body.is-drawer-open {
+    overflow: hidden;
+}
+
+@media screen and (min-width: $mq-lg) {
+    .l-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(0.75rem, 2vw, 2rem);
+        padding: 1.125rem clamp(1rem, 2.5vw, 2.5rem);
+        transform: translateY(-100%);
+    }
+
+    .l-header.is-active {
+        transform: translateY(0);
+    }
+
+    // 文字はぼかさず、背後の背景だけをぼかす
+    .l-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: rgb(255 255 255 / 25%);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 50px;
+    }
+
+    .l-header__inner {
+        width: auto;
+        padding: 0;
+        transform: none;
+        transition: none;
+    }
+
+    .l-header.is-active .l-header__inner {
+        transform: none;
+    }
+
+    .l-header__inner::before {
+        content: none;
+    }
+
+    .hamburger-menu {
+        display: none;
+    }
+
+    .l-header__overlay {
+        display: none;
+    }
+
+    .l-header__content,
+    .l-header__content.is-open {
+        position: static;
+        z-index: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+        width: auto;
+        height: auto;
+        padding: 0;
+        background-color: transparent;
+        border-left: 0;
+        box-shadow: none;
+        overflow: visible;
+        visibility: visible;
+        transform: none;
+        transition: none;
+    }
+
+    .l-header__nav {
+        justify-content: end;
+        padding: 0;
+    }
+
+    .l-header__list {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 2rem;
+        width: auto;
+    }
+
+    .l-header__link {
+        font-size: clamp(0.875rem, 1.1vw, 1.0625rem);
+    }
+}

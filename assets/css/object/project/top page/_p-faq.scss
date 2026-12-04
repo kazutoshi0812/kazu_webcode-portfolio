@@ -1,0 +1,34 @@
+// ============================================
+// Project - FAQ
+// ============================================
+
+@use "../../../global" as *;
+
+.p-faq {
+    background-color: $site-bg;
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-faq__inner {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+}
+
+.p-faq .c-section-title {
+    text-align: center;
+}
+
+.p-faq__list {
+    margin-top: 2.5rem;
+}
+
+.p-faq__note {
+    margin-top: 2.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.7;
+    text-align: center;
+}

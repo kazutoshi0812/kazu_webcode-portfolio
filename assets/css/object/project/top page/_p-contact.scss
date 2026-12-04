@@ -1,0 +1,224 @@
+// ============================================
+// Project - Contact
+// ============================================
+
+@use "../../../global" as *;
+
+.p-contact {
+    margin-bottom: 0;
+    background-color: $site-bg;
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-contact__inner {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 3rem;
+}
+
+.p-contact__card {
+    margin-top: 1.25rem;
+    padding: 2rem 1.15rem 2.5rem;
+    border: 1px solid $site-accent-deep;
+    border-radius: 1.15rem;
+    background-color: $site-surface;
+    box-shadow: 0 0 24px rgba(88, 72, 163, 0.28);
+}
+
+.p-contact__lead {
+    color: $site-muted;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.p-contact__form {
+    width: 100%;
+    max-width: 680px;
+    margin: 2rem auto 0;
+}
+
+.p-contact__table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.p-contact__table tbody,
+.p-contact__table .p-contact__field,
+.p-contact__heading,
+.p-contact__data {
+    display: block;
+    width: 100%;
+}
+
+.p-contact__heading,
+.p-contact__data {
+    padding: 0;
+    font-weight: inherit;
+    text-align: left;
+    vertical-align: top;
+}
+
+.p-contact__field + .p-contact__field {
+    margin-top: 1.75rem;
+}
+
+.p-contact__label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.p-contact__required {
+    margin-left: 0.55rem;
+    color: #ff8f8f;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.p-contact .wpcf7-form-control-wrap {
+    display: block;
+}
+
+.p-contact .screen-reader-response {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.p-contact .p-contact__input {
+    display: block;
+    width: 100%;
+    height: 3.25rem;
+    padding: 0 1rem;
+    border: 1px solid $site-accent-deep;
+    border-radius: 0.45rem;
+    background-color: $site-bg;
+    color: $site-text;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.p-contact .p-contact__input--area {
+    height: auto;
+    min-height: 9.5rem;
+    padding: 1rem;
+    resize: vertical;
+}
+
+.p-contact .p-contact__input::placeholder {
+    color: $site-muted;
+}
+
+.p-contact .p-contact__input:hover {
+    opacity: 1;
+    cursor: text;
+}
+
+.p-contact .p-contact__input:focus-visible {
+    outline: 2px solid $site-accent;
+    outline-offset: 2px;
+}
+
+.p-contact .c-select .wpcf7-not-valid-tip {
+    display: none;
+}
+
+.p-contact .wpcf7-not-valid-tip {
+    display: block;
+    margin-top: 0.45rem;
+    color: #ff8f8f;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.p-contact .wpcf7-response-output {
+    margin: 1.75rem 0 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid $site-accent-deep;
+    border-radius: 0.45rem;
+    background-color: transparent;
+    color: $site-text;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.p-contact .wpcf7-form.sent .wpcf7-response-output {
+    border-color: $site-accent;
+}
+
+.p-contact .wpcf7-form.invalid .wpcf7-response-output,
+.p-contact .wpcf7-form.failed .wpcf7-response-output,
+.p-contact .wpcf7-form.spam .wpcf7-response-output {
+    border-color: #ff8f8f;
+}
+
+.p-contact .wpcf7-spinner {
+    display: block;
+    margin: 1rem auto 0;
+}
+
+.p-contact .p-contact__submit {
+    display: block;
+    width: min(100%, 12.5rem);
+    margin: 2.5rem auto 0;
+    padding: 0.95rem 1.5rem;
+    border-radius: 999px;
+    background-color: $site-accent;
+    box-shadow: 0 0 18px $site-glow;
+    color: $white;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.p-contact .p-contact__submit:hover {
+    background-color: $white;
+    color: $site-accent;
+    opacity: 1;
+}
+
+.p-contact .p-contact__submit:focus-visible {
+    outline: 2px solid $site-text;
+    outline-offset: 3px;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-contact__inner {
+        padding: 3.25rem clamp(1.25rem, 4vw, 2.5rem) 4.5rem;
+    }
+
+    .p-contact__card {
+        margin-top: 1.75rem;
+        padding: 3.25rem clamp(1.25rem, 4vw, 3.5rem) 3.75rem;
+    }
+
+    .p-contact__form {
+        margin-top: 2.75rem;
+    }
+
+    .p-contact__field + .p-contact__field {
+        margin-top: 2.25rem;
+    }
+
+    .p-contact .p-contact__submit {
+        width: 12.5rem;
+        margin-top: 3.25rem;
+    }
+}

@@ -1,0 +1,46 @@
+// ============================================
+// Layout - Footer
+// ============================================
+
+@use "../global" as *;
+
+.l-footer {
+    border-top: 1px solid $site-accent-deep;
+    background-color: $site-bg;
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    text-align: center;
+}
+
+.l-footer__inner {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.25rem 1rem 1.85rem;
+}
+
+.l-footer__name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+}
+
+.l-footer__copy {
+    margin-top: 1.15rem;
+    color: $site-muted;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+}
+
+@media screen and (min-width: $mq-md) {
+    .l-footer__inner {
+        padding: 2.75rem 1.25rem 2.25rem;
+    }
+
+    .l-footer__name {
+        font-size: 1.375rem;
+    }
+}
