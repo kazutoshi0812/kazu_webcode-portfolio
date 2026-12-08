@@ -45,6 +45,65 @@ $(function () {
         $select.find(".js-select-value").val("");
     };
 
+    const agreeChecked = function ($form) {
+        const $check = $form.find(".js-contact-agree");
+
+        if (!$check.length) {
+            return true;
+        }
+
+        return $check.prop("checked");
+    };
+
+    const setAgreeError = function ($form, show) {
+        const $check = $form.find(".js-contact-agree");
+
+        $form.find(".js-contact-agree-wrap").toggleClass("is-error", show);
+        $check.attr("aria-invalid", show ? "true" : "false");
+
+        if (show) {
+            $check.attr("aria-describedby", "contact-privacy-error");
+            return;
+        }
+
+        $check.removeAttr("aria-describedby");
+    };
+
+    const guardContactSubmit = function (event) {
+        const form = event.target;
+
+        if (!form || !form.classList || !form.classList.contains("js-contact-form")) {
+            return;
+        }
+
+        const $form = $(form);
+        const $select = $form.find(".js-select");
+        const hasCategory = Boolean($select.find(".js-select-value").val());
+        const agreed = agreeChecked($form);
+
+        $select.toggleClass("is-error", !hasCategory);
+        setAgreeError($form, !agreed);
+
+        if (hasCategory && agreed) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (!hasCategory) {
+            $select.find(".js-select-button").trigger("focus");
+            return;
+        }
+
+        $form.find(".js-contact-agree").trigger("focus");
+    };
+
+    $(".js-contact-agree").attr({
+        "aria-labelledby": "contact-privacy-link",
+        "aria-required": "true",
+    });
+
     $(document).on("click", function (event) {
         if ($(event.target).closest(".js-select").length) {
             return;
@@ -97,22 +156,19 @@ $(function () {
         $(this).val(normalizeTel($(this).val()));
     });
 
-    $(document).on("click", ".js-contact-submit", function (event) {
-        const $form = $(this).closest(".js-contact-form");
-        const $select = $form.find(".js-select");
-        const value = $select.find(".js-select-value").val();
-
-        normalizeTelField($form);
-
-        if (value) {
-            $select.removeClass("is-error");
+    $(document).on("change", ".js-contact-agree", function () {
+        if (!this.checked) {
             return;
         }
 
-        event.preventDefault();
-        $select.addClass("is-error");
-        $select.find(".js-select-button").trigger("focus");
+        setAgreeError($(this).closest(".js-contact-form"), false);
     });
+
+    $(document).on("click", ".js-contact-submit", function () {
+        normalizeTelField($(this).closest(".js-contact-form"));
+    });
+
+    document.addEventListener("submit", guardContactSubmit, true);
 
     document.addEventListener("wpcf7invalid", function (event) {
         const form = event.target;
@@ -121,9 +177,11 @@ $(function () {
             return;
         }
 
-        const $select = $(form).find(".js-select");
+        const $form = $(form);
+        const $select = $form.find(".js-select");
 
         $select.toggleClass("is-error", !$select.find(".js-select-value").val());
+        setAgreeError($form, !agreeChecked($form));
     });
 
     document.addEventListener("wpcf7mailsent", function (event) {
@@ -139,6 +197,7 @@ $(function () {
         }
 
         resetSelect($(form).find(".js-select"));
+        setAgreeError($(form), false);
     });
 
     document.addEventListener("wpcf7reset", function (event) {
@@ -149,5 +208,6 @@ $(function () {
         }
 
         resetSelect($(form).find(".js-select"));
+        setAgreeError($(form), false);
     });
 });

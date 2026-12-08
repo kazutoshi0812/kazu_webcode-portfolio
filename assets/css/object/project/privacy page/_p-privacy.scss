@@ -1,0 +1,84 @@
+// ============================================
+// Project - Privacy
+// ============================================
+
+@use "../../../global" as *;
+
+.p-privacy {
+    color: $site-text;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.p-privacy__inner {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 4rem;
+}
+
+.p-privacy .c-section-title {
+    text-align: center;
+}
+
+.p-privacy__body {
+    margin-top: 2rem;
+    color: $site-muted;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.p-privacy__body h2 {
+    margin-top: 2rem;
+    color: $site-text;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.p-privacy__body h2:first-child {
+    margin-top: 0;
+}
+
+.p-privacy__body p {
+    margin-top: 0.85rem;
+}
+
+.p-privacy__body a {
+    color: $site-accent;
+    text-decoration: underline;
+}
+
+.p-privacy__body ul,
+.p-privacy__body ol {
+    margin-top: 0.85rem;
+    padding-left: 1.25rem;
+}
+
+.p-privacy__body ul {
+    list-style: disc;
+}
+
+.p-privacy__body ol {
+    list-style: decimal;
+}
+
+.p-privacy__body li + li {
+    margin-top: 0.4rem;
+}
+
+.p-privacy__body .privacy-policy-tutorial {
+    display: none;
+}
+
+@media screen and (min-width: $mq-md) {
+    .p-privacy__inner {
+        padding: 3.25rem clamp(1.25rem, 4vw, 2.5rem) 5rem;
+    }
+
+    .p-privacy__body {
+        margin-top: 2.5rem;
+        font-size: 0.9375rem;
+    }
+}

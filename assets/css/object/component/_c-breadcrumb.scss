@@ -41,7 +41,8 @@
 
 .c-breadcrumb--about,
 .c-breadcrumb--works,
-.c-breadcrumb--thanks {
+.c-breadcrumb--thanks,
+.c-breadcrumb--privacy {
     width: 100%;
     max-width: 56rem;
     margin: 0 auto;
@@ -50,26 +51,30 @@
 
 .c-breadcrumb--about .c-breadcrumb__list li:first-child::before,
 .c-breadcrumb--works .c-breadcrumb__list li:first-child::before,
-.c-breadcrumb--thanks .c-breadcrumb__list li:first-child::before {
+.c-breadcrumb--thanks .c-breadcrumb__list li:first-child::before,
+.c-breadcrumb--privacy .c-breadcrumb__list li:first-child::before {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 20C20 20.5523 19.5523 21 19 21H5C4.44772 21 4 20.5523 4 20V11L1 11L11.3273 1.6115C11.7087 1.26475 12.2913 1.26475 12.6727 1.6115L23 11L20 11V20ZM11 13V19H13V13H11Z' fill='%23b7b4c8'%3E%3C/path%3E%3C/svg%3E");
 }
 
 .c-breadcrumb--about .c-breadcrumb__list li:not(:last-child)::after,
 .c-breadcrumb--works .c-breadcrumb__list li:not(:last-child)::after,
-.c-breadcrumb--thanks .c-breadcrumb__list li:not(:last-child)::after {
+.c-breadcrumb--thanks .c-breadcrumb__list li:not(:last-child)::after,
+.c-breadcrumb--privacy .c-breadcrumb__list li:not(:last-child)::after {
     color: $site-muted;
 }
 
 .c-breadcrumb--about .c-breadcrumb__list a,
 .c-breadcrumb--works .c-breadcrumb__list a,
-.c-breadcrumb--thanks .c-breadcrumb__list a {
+.c-breadcrumb--thanks .c-breadcrumb__list a,
+.c-breadcrumb--privacy .c-breadcrumb__list a {
     color: $site-muted;
 }
 
 @media screen and (min-width: $mq-md) {
     .c-breadcrumb--about,
     .c-breadcrumb--works,
-    .c-breadcrumb--thanks {
+    .c-breadcrumb--thanks,
+    .c-breadcrumb--privacy {
         padding: 1.75rem 2rem 0;
     }
 }

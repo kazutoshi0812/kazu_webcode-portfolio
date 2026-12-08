@@ -80,6 +80,81 @@ function kazu_page_url($slug) {
 }
 
 /**
+ * プライバシーポリシーページのURL。未設定のあいだは想定パスを返す。
+ *
+ * @return string
+ */
+function kazu_privacy_policy_url() {
+    $url = get_privacy_policy_url();
+
+    if ($url !== '') {
+        return $url;
+    }
+
+    return home_url('/privacy-policy/');
+}
+
+/**
+ * WordPressのプライバシーポリシーを公開ページとして用意する。
+ */
+function kazu_ensure_privacy_policy() {
+    $policy_page_id = (int) get_option('wp_page_for_privacy_policy');
+    $post = $policy_page_id > 0 ? get_post($policy_page_id) : null;
+
+    if (!$post instanceof WP_Post || $post->post_type !== 'page' || $post->post_status === 'trash') {
+        $post = get_page_by_path('privacy-policy');
+    }
+
+    if (!$post instanceof WP_Post) {
+        if (!class_exists('WP_Privacy_Policy_Content')) {
+            require_once ABSPATH . 'wp-admin/includes/class-wp-privacy-policy-content.php';
+        }
+
+        $page_id = wp_insert_post(
+            array(
+                'post_type' => 'page',
+                'post_status' => 'publish',
+                'post_title' => 'プライバシーポリシー',
+                'post_name' => 'privacy-policy',
+                'post_content' => WP_Privacy_Policy_Content::get_default_content(),
+            ),
+            true
+        );
+
+        if (is_wp_error($page_id)) {
+            return;
+        }
+
+        update_post_meta($page_id, '_wp_page_template', 'page-privacy-policy.php');
+        update_option('wp_page_for_privacy_policy', (int) $page_id);
+        return;
+    }
+
+    $update = array('ID' => $post->ID);
+
+    if ($post->post_status !== 'publish') {
+        $update['post_status'] = 'publish';
+    }
+
+    if ($post->post_title === 'Privacy Policy') {
+        $update['post_title'] = 'プライバシーポリシー';
+    }
+
+    if (count($update) > 1) {
+        wp_update_post($update);
+    }
+
+    if (get_page_template_slug($post->ID) !== 'page-privacy-policy.php') {
+        update_post_meta($post->ID, '_wp_page_template', 'page-privacy-policy.php');
+    }
+
+    if ((int) get_option('wp_page_for_privacy_policy') !== (int) $post->ID) {
+        update_option('wp_page_for_privacy_policy', (int) $post->ID);
+    }
+}
+add_action('init', 'kazu_ensure_privacy_policy', 5);
+
+/**
  * 連番を 01 形式にする。
  *
  * @param int $index 0始まり。
@@ -211,6 +286,13 @@ function kazu_contact_form_template() {
         . '<label class="p-contact__label" for="contact-message"><span>お問い合わせ内容</span><span class="p-contact__required">必須</span></label>'
         . '[textarea* your-message id:contact-message class:p-contact__input class:p-contact__input--area placeholder "お問い合わせ内容をご記入ください"]'
         . '</div>'
+        . '<div class="p-contact__agree js-contact-agree-wrap">'
+        . '<div class="p-contact__agree-row">'
+        . '[acceptance privacy id:contact-privacy class:p-contact__check class:js-contact-agree]'
+        . '<a class="p-contact__policy" id="contact-privacy-link" href="#kazu-privacy">プライバシーポリシーを確認</a>'
+        . '</div>'
+        . '<p class="p-contact__agree-error js-contact-agree-error" id="contact-privacy-error" role="alert">チェックボックスにチェックがありません</p>'
+        . '</div>'
         . '[submit class:p-contact__submit class:js-contact-submit "送信する"]';
 }
 
@@ -231,7 +313,7 @@ function kazu_ensure_contact_form() {
         return;
     }
 
-    $version = '3';
+    $version = '4';
     $form_id = kazu_contact_form_id();
     $form = $form_id ? WPCF7_ContactForm::get_instance($form_id) : null;
 
@@ -290,12 +372,14 @@ function kazu_ensure_contact_form() {
     $messages['spam'] = '送信できませんでした。時間をおいて再度お試しください。';
     $messages['invalid_required'] = 'この項目は必須です。';
     $messages['invalid_tel'] = '電話番号は数字で入力してください（ハイフンなしでも可）。';
+    $messages['accept_terms'] = 'チェックボックスにチェックがありません';
 
     $form->set_properties(array(
         'form' => kazu_contact_form_template(),
         'mail' => $mail,
         'mail_2' => $mail_2,
         'messages' => $messages,
+        'additional_settings' => "acceptance_as_validation: on\n",
     ));
 
     $saved = $form->save();
@@ -352,6 +436,21 @@ function kazu_contact_form_autop() {
     return false;
 }
 add_filter('wpcf7_autop_or_not', 'kazu_contact_form_autop');
+
+/**
+ * フォーム内の確認リンクを、公開中のプライバシーポリシーへ向ける。
+ *
+ * @param string $form フォームHTML。
+ * @return string
+ */
+function kazu_contact_policy_link($form) {
+    if (!is_string($form) || strpos($form, '#kazu-privacy') === false) {
+        return $form;
+    }
+
+    return str_replace('#kazu-privacy', esc_url(kazu_privacy_policy_url()), $form);
+}
+add_filter('wpcf7_form_elements', 'kazu_contact_policy_link');
 
 /**
  * テーマ機能。

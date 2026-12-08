@@ -170,10 +170,78 @@
     margin: 1rem auto 0;
 }
 
+.p-contact__agree {
+    max-width: 680px;
+    margin: 2rem auto 0;
+}
+
+.p-contact__agree-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.p-contact__agree-row .wpcf7-form-control-wrap {
+    display: flex;
+    width: auto;
+}
+
+.p-contact__agree-row .wpcf7-acceptance,
+.p-contact__agree-row .wpcf7-list-item {
+    display: flex;
+    align-items: center;
+}
+
+.p-contact .p-contact__check {
+    display: inline-block;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: $site-accent;
+    appearance: auto;
+    cursor: pointer;
+}
+
+.p-contact .p-contact__check:focus-visible {
+    outline: 2px solid $site-accent;
+    outline-offset: 2px;
+}
+
+.p-contact__policy {
+    color: $site-text;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: underline;
+}
+
+.p-contact__policy:hover {
+    color: $site-accent;
+}
+
+.p-contact__agree-error {
+    display: none;
+    margin-top: 0.45rem;
+    color: #ff8f8f;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.p-contact__agree.is-error .p-contact__agree-error {
+    display: block;
+}
+
+.p-contact__agree .wpcf7-not-valid-tip {
+    display: none;
+}
+
 .p-contact .p-contact__submit {
     display: block;
     width: min(100%, 12.5rem);
-    margin: 2.5rem auto 0;
+    margin: 1.25rem auto 0;
     padding: 0.95rem 1.5rem;
     border-radius: 999px;
     background-color: $site-accent;
@@ -217,8 +285,12 @@
         margin-top: 2.25rem;
     }
 
+    .p-contact__agree {
+        margin-top: 2.5rem;
+    }
+
     .p-contact .p-contact__submit {
         width: 12.5rem;
-        margin-top: 3.25rem;
+        margin-top: 1.5rem;
     }
 }
