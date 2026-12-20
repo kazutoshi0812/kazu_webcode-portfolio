@@ -14,7 +14,7 @@ $works = array(
         'image' => 'assets/image/works/anchor-construction.png',
         'alt' => 'anchor-constructionサイト画像',
         'url' => 'https://kazutoshi0812.github.io/Weblab-anchor_construction/',
-        'point' => '建設会社のコーポレートサイトを想定したWebサイトを制作しました。ヒーローの動画演出や変則グリッドのサービス紹介など、見せ場のあるレイアウトをレスポンシブ対応で実装しています。',
+        'point' => '建設会社のコーポレートサイトを制作しました。動画を切り替えるメインビジュアル、ニュース一覧、2列と3列の変則グリッドによるサービス紹介、ハンバーガーメニューなど、企業サイトに必要な要素をレスポンシブで実装しています。',
     ),
     array(
         'title' => 'engbody',
